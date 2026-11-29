@@ -29,6 +29,11 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
+if (-not $env:APPDATA -or -not $env:LOCALAPPDATA) {
+  Write-Error 'This script is for Windows: it needs %APPDATA% and %LOCALAPPDATA%. For macOS/Linux/WSL use opencode-cli-nuke-macos.sh.'
+  exit 1
+}
+
 function Note($msg)  { Write-Host "  $msg" }
 function Step($msg)  { Write-Host "`n==> $msg" -ForegroundColor Cyan }
 function Do-Step {

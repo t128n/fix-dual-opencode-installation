@@ -67,7 +67,34 @@ impossible, and the shim is not a second install that can drift.
 
 ## Usage
 
-Run a dry run first — it prints everything it *would* do and changes nothing:
+### Run directly (no clone)
+
+Run a dry run first — it prints everything it *would* do and changes nothing.
+
+**macOS (bash):**
+
+```bash
+# dry run
+curl -fsSL https://raw.githubusercontent.com/t128n/fix-dual-opencode-installation/main/opencode-cli-nuke-macos.sh | bash -s -- --dry-run
+# then, for real:
+curl -fsSL https://raw.githubusercontent.com/t128n/fix-dual-opencode-installation/main/opencode-cli-nuke-macos.sh | bash -s --
+```
+
+**Windows (PowerShell):**
+
+```powershell
+# dry run
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/t128n/fix-dual-opencode-installation/main/opencode-cli-nuke-windows.ps1))) -DryRun
+# then, for real:
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/t128n/fix-dual-opencode-installation/main/opencode-cli-nuke-windows.ps1)))
+```
+
+(The `scriptblock` pattern exists so you can pass flags like `-DryRun` /
+`-Yes`; the plain `irm <url> | iex` form also works but can't take arguments.)
+
+**Linux / WSL (bash):** same `curl … | bash -s --` command as macOS.
+
+### Or clone and run locally
 
 ```bash
 # macOS
